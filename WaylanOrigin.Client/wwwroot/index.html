@@ -1,236 +1,169 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Waylan Origin | Café de Especialidad Colombiano</title>
+    <title>Waylan Origin | Servicio temporalmente suspendido</title>
     <base href="/" />
+    <meta name="robots" content="noindex, nofollow" />
 
-    <!-- Primary Meta Tags -->
-    <meta name="google-site-verification" content="vB7yF9zqRwRbgTNo_roSAlTwMKEkuWnp5kFbdeH-4So" />
-    <meta name="description" content="Waylan Origin - Café de especialidad de origen 100% colombiano. Granos seleccionados artesanalmente de las mejores fincas del Tolima y Colombia. Tueste fresco y alta calidad." />
-    <meta name="keywords" content="Waylan Origin, Café de especialidad, Café colombiano, Café de origen, Tolima, Café artesanal, Comprar café Colombia" />
-    <meta name="author" content="Waylan Origin" />
-    <meta name="robots" content="index, follow" />
-
-    <!-- Open Graph / Facebook / WhatsApp -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://waylan.co/" />
-    <meta property="og:title" content="Waylan Origin | Café de Especialidad Colombiano" />
-    <meta property="og:description" content="Waylan Origin - Café de especialidad de origen 100% colombiano. Granos seleccionados artesanalmente de las mejores fincas del Tolima." />
-    <meta property="og:image" content="https://waylan.co/logotipo/waylan.png" />
-    <meta property="og:site_name" content="Waylan Origin" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://waylan.co/" />
-    <meta name="twitter:title" content="Waylan Origin | Café de Especialidad Colombiano" />
-    <meta name="twitter:description" content="Waylan Origin - Café de especialidad de origen 100% colombiano. Granos seleccionados artesanalmente de las mejores fincas del Tolima." />
-    <meta name="twitter:image" content="https://waylan.co/logotipo/waylan.png" />
-
-    <!-- Favicons & App Icons for Google Search -->
+    <!-- Favicons -->
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
     <link rel="apple-touch-icon" href="favicon.png" />
-    <link rel="shortcut icon" href="favicon.ico" />
 
-    <!-- Schema.org Structured Data for Google Logo Snippet -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Waylan Origin",
-      "url": "https://waylan.co/",
-      "logo": "https://waylan.co/logotipo/waylan.png",
-      "description": "Waylan Origin - Café de especialidad de origen 100% colombiano. Granos seleccionados artesanalmente de las mejores fincas del Tolima y Colombia.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressRegion": "Tolima",
-        "addressCountry": "CO"
-      }
-    }
-    </script>
-
-    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
-    <link rel="stylesheet" href="css/app.css" />
-    <link href="WaylanOrigin.Client.styles.css" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        .waylan-preloader {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, #281A12 0%, #1A100A 100%);
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: radial-gradient(circle at top center, #2D1D14 0%, #1A100A 65%, #120B07 100%);
+            color: #FAF6F0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 99999;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: #FAF6F0;
+            min-height: 100vh;
+            padding: 24px;
         }
-        .preloader-content {
+
+        .status-card {
+            width: 100%;
+            max-width: 540px;
+            background: rgba(36, 23, 16, 0.82);
+            border: 1px solid rgba(184, 154, 94, 0.28);
+            border-radius: 20px;
+            padding: 48px 36px;
             text-align: center;
-            max-width: 380px;
-            padding: 40px 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
         }
-        .preloader-logo {
-            width: 100px;
+
+        .brand-logo {
+            width: 96px;
             height: auto;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
-            animation: pulseLogo 2s ease-in-out infinite alternate;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
         }
-        .preloader-brand {
+
+        .brand-name {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.6rem;
+            font-size: 1.45rem;
             font-weight: 700;
             letter-spacing: 3px;
             color: #B89A5E;
-            margin: 0 0 6px 0;
+            margin: 0 0 4px 0;
         }
-        .preloader-tagline {
-            font-size: 0.7rem;
+
+        .brand-tagline {
+            font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 3px;
             color: #EDE4D9;
-            opacity: 0.85;
-            margin: 0 0 24px 0;
+            opacity: 0.78;
             text-transform: uppercase;
+            margin: 0 0 28px 0;
         }
-        .preloader-progress-bar {
-            width: 100%;
-            height: 4px;
-            background-color: rgba(184, 154, 94, 0.15);
-            border-radius: 4px;
-            overflow: hidden;
-            position: relative;
+
+        .divider {
+            width: 64px;
+            height: 2px;
+            margin: 0 auto 28px auto;
+            background: linear-gradient(90deg, transparent, #B89A5E, transparent);
         }
-        .preloader-progress-fill {
-            width: 45%;
-            height: 100%;
-            background: linear-gradient(90deg, #B89A5E 0%, #D1B894 50%, #B89A5E 100%);
-            border-radius: 4px;
-            position: absolute;
-            left: -45%;
-            animation: loadingFill 1.6s ease-in-out infinite;
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(184, 154, 94, 0.12);
+            border: 1px solid rgba(184, 154, 94, 0.35);
+            color: #D9BF8C;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
         }
-        @keyframes pulseLogo {
-            0% { transform: scale(0.98); opacity: 0.9; }
-            100% { transform: scale(1.04); opacity: 1; filter: drop-shadow(0 12px 24px rgba(184, 154, 94, 0.35)); }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #D99B43;
+            box-shadow: 0 0 10px rgba(217, 155, 67, 0.75);
         }
-        @keyframes loadingFill {
-            0% { left: -45%; width: 35%; }
-            50% { width: 65%; }
-            100% { left: 100%; width: 35%; }
+
+        .status-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            line-height: 1.25;
+            color: #FAF6F0;
+            margin: 0 0 14px 0;
+        }
+
+        .status-message {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: #DED3C5;
+            margin: 0;
+        }
+
+        .status-footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(184, 154, 94, 0.14);
+            font-size: 0.8rem;
+            color: #A89885;
+        }
+
+        @media (max-width: 480px) {
+            .status-card {
+                padding: 36px 22px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div id="app">
-        <div class="waylan-preloader">
-            <div class="preloader-content">
-                <img src="logotipo/waylan.png" alt="Waylan Origin" class="preloader-logo" />
-                <h2 class="preloader-brand">WAYLAN ORIGIN</h2>
-                <p class="preloader-tagline">Café de Especialidad · Colombia</p>
-                <div class="preloader-progress-bar">
-                    <div class="preloader-progress-fill"></div>
-                </div>
-            </div>
+    <main class="status-card" role="main">
+        <img src="logotipo/waylan.png" alt="Waylan Origin" class="brand-logo" />
+        <p class="brand-name">WAYLAN ORIGIN</p>
+        <p class="brand-tagline">Café de Especialidad · Colombia</p>
+
+        <div class="divider"></div>
+
+        <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Aviso de servicio</span>
         </div>
-    </div>
 
-    <div id="blazor-error-ui" style="display:none;">
-        Ha ocurrido un evento inesperado.
-        <a href="" class="reload">Recargar</a>
-        <a class="dismiss">🗙</a>
-    </div>
-    <script src="_framework/blazor.webassembly.js"></script>
-    <script type="text/javascript" src="https://checkout.wompi.co/widget.js"></script>
-    <script>
-        window.lastWaylanActivityTime = Date.now();
-        ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(function(evt) {
-            window.addEventListener(evt, function() {
-                window.lastWaylanActivityTime = Date.now();
-            }, { passive: true });
-        });
-        window.getWaylanInactivitySeconds = function() {
-            return Math.floor((Date.now() - (window.lastWaylanActivityTime || Date.now())) / 1000);
-        };
+        <h1 class="status-title">Servicio temporalmente suspendido</h1>
+        <p class="status-message">
+            Esta plataforma no se encuentra disponible en este momento.
+            Para más información o gestionar su reactivación, por favor comuníquese con la administración del servicio.
+        </p>
 
-        // === WOMPI CONFIGURACIÓN ===
-        // Cambiar a true SOLO si en el Dashboard de Wompi la "Firma de Integridad" está ACTIVADA
-        // Si está DESACTIVADA (o no existe esa opción), dejar en false
-        window.wompiUsarFirma = false;
-        // ==============================
-
-        window.abrirWidgetWompi = function (publicKey, reference, amountInCents, redirectUrl, integrity) {
-            try {
-                // === WAYLAN WOMPI DEBUG ===
-                console.group('%c[Wompi Widget] Parámetros recibidos', 'color: #B89A5E; font-weight: bold;');
-                console.log('publicKey:     ', publicKey ? publicKey.substring(0, 20) + '...' : 'VACÍO ❌');
-                console.log('reference:     ', reference || 'VACÍO ❌');
-                console.log('amountInCents: ', amountInCents, '→ COP $' + (amountInCents / 100).toLocaleString('es-CO'));
-                console.log('redirectUrl:   ', redirectUrl || 'VACÍO ❌');
-                console.log('integrity:     ', integrity ? (integrity.substring(0, 16) + '...[' + integrity.length + ' chars]') : 'VACÍO ⚠️ (se omitirá signature)');
-                console.log('wompiUsarFirma:', window.wompiUsarFirma);
-                console.groupEnd();
-                // === FIN DEBUG ===
-
-                var config = {
-                    currency: 'COP',
-                    amountInCents: amountInCents,
-                    reference: reference,
-                    publicKey: publicKey,
-                    redirectUrl: redirectUrl
-                };
-
-                // Solo enviar signature si wompiUsarFirma=true Y hay un hash válido
-                if (window.wompiUsarFirma && integrity && typeof integrity === 'string' && integrity.trim().length === 64) {
-                    config.signature = { integrity: integrity.trim() };
-                    console.log('%c[Wompi Widget] signature.integrity configurado ✅ (firma activada)', 'color: green;');
-                } else if (window.wompiUsarFirma) {
-                    console.warn('[Wompi Widget] ⚠️ wompiUsarFirma=true pero integrity inválido, enviando sin firma');
-                } else {
-                    console.log('%c[Wompi Widget] Sin signature (wompiUsarFirma=false — firma desactivada en Dashboard)', 'color: #B89A5E;');
-                }
-
-                console.log('[Wompi Widget] Config final enviada a WidgetCheckout:', JSON.stringify({
-                    currency: config.currency,
-                    amountInCents: config.amountInCents,
-                    reference: config.reference,
-                    publicKey: config.publicKey ? config.publicKey.substring(0, 20) + '...' : null,
-                    redirectUrl: config.redirectUrl,
-                    hasSignature: !!config.signature
-                }));
-
-                var checkout = new WidgetCheckout(config);
-                checkout.open(function (result) {
-                    var transaction = result ? result.transaction : {};
-                    var status = (transaction && transaction.status) ? transaction.status : 'PENDING';
-                    console.log('Transacción finalizada. ID: ', transaction ? transaction.id : 'N/A', ' Estado: ', status);
-                    if (redirectUrl) {
-                        var separator = redirectUrl.indexOf('?') !== -1 ? '&' : '?';
-                        var targetUrl = redirectUrl + separator + 'status=' + encodeURIComponent(status) + '&ref=' + encodeURIComponent(reference || '');
-                        if (transaction && transaction.id) {
-                            targetUrl += '&wompi_id=' + encodeURIComponent(transaction.id);
-                        }
-                        window.location.href = targetUrl;
-                    }
-                });
-            } catch (err) {
-                console.error('Error al inicializar Widget Wompi:', err);
-                if (redirectUrl) {
-                    var separator = redirectUrl.indexOf('?') !== -1 ? '&' : '?';
-                    window.location.href = redirectUrl + separator + 'status=ERROR&ref=' + encodeURIComponent(reference || '');
-                }
-            }
-        };
-    </script>
+        <div class="status-footer">
+            Waylan Origin &copy; 2026
+        </div>
+    </main>
 </body>
 
 </html>
